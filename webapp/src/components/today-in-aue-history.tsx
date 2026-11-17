@@ -39,9 +39,9 @@ export function TodayInAueHistoryCard({ compact = false }: { compact?: boolean }
           </span>
         </CardTitle>
       </CardHeader>
-      <CardContent className="space-y-3">
+      <CardContent className="group space-y-3">
         {main ? (
-          <div className="rounded-lg border border-fc-border/60 bg-fc-bg/25 p-3">
+          <div className="rounded-lg border border-fc-border/60 bg-fc-bg/25 p-3 transition-[border-color,background-color] duration-200 hover:border-fc-violet/30 hover:bg-fc-bg/35">
             <div className="flex flex-wrap items-center gap-2">
               <span className="text-sm font-bold tabular-nums text-fc-violet">{main.year}</span>
               <span className="rounded-md border border-fc-border bg-fc-surface/60 px-2 py-0.5 text-[11px] font-medium text-fc-fg/75">
@@ -82,9 +82,10 @@ export function TodayInAueHistoryCard({ compact = false }: { compact?: boolean }
 
         <Link
           href="/tradition"
-          className="inline-flex items-center gap-1.5 text-sm font-medium text-fc-violet transition-colors hover:text-fc-violet-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
+          className="inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 text-sm font-medium text-fc-violet transition-[color,background-color,transform] duration-200 hover:bg-fc-violet/10 hover:text-fc-violet-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg active:translate-y-px"
         >
-          Zur Tradition & Chronik <ArrowRight className="h-4 w-4" aria-hidden="true" />
+          <span>Zur Tradition & Chronik</span>
+          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover:translate-x-0.5" aria-hidden="true" />
         </Link>
       </CardContent>
     </Card>
