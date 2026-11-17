@@ -132,9 +132,10 @@ export function TodayInAueHistoryBanner() {
           </div>
           <Link
             href="#timeline-heading"
-            className="inline-flex shrink-0 items-center justify-center gap-1.5 rounded-xl border border-fc-violet/30 bg-fc-violet/10 px-4 py-2.5 text-sm font-semibold text-fc-fg transition-colors hover:bg-fc-violet/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
+            className="group/cta inline-flex min-h-11 shrink-0 items-center justify-center gap-1.5 rounded-xl border border-fc-violet/30 bg-fc-violet/10 px-4 py-2.5 text-sm font-semibold text-fc-fg transition-[background-color,border-color,transform,box-shadow] duration-200 hover:border-fc-violet/45 hover:bg-fc-violet/15 hover:shadow-[0_0_0_1px_rgba(107,76,168,0.12)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg active:translate-y-px"
           >
-            Zum Zeitstrahl <ArrowRight className="h-4 w-4" aria-hidden="true" />
+            Zum Zeitstrahl
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/cta:translate-x-0.5" aria-hidden="true" />
           </Link>
         </div>
       </div>
