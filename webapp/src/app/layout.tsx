@@ -1,9 +1,10 @@
 import type { Metadata, Viewport } from 'next'
-import { Inter } from 'next/font/google'
+import { Barlow_Condensed, Inter, Manrope } from 'next/font/google'
 import './globals.css'
 import { Providers } from './providers'
 import { Toaster } from '@kumpelapp/ui'
 import { ServiceWorkerRegister } from '@/components/sw-register'
+import { MobileBottomNav } from '@/components/mobile-bottom-nav'
 
 const inter = Inter({
   subsets: ['latin'],
@@ -11,7 +12,27 @@ const inter = Inter({
   display: 'swap',
 })
 
+const manrope = Manrope({
+  subsets: ['latin'],
+  variable: '--font-manrope',
+  display: 'swap',
+})
+
+const barlowCondensed = Barlow_Condensed({
+  subsets: ['latin'],
+  variable: '--font-barlow-condensed',
+  display: 'swap',
+  weight: ['600', '700', '800'],
+})
+
+const appUrl = (
+  process.env['NEXT_PUBLIC_APP_URL'] ||
+  process.env['BETTER_AUTH_URL'] ||
+  'https://wismut.vercel.app'
+).replace(/\/$/, '')
+
 export const metadata: Metadata = {
+  metadataBase: new URL(appUrl),
   title: {
     default: 'KumpelApp - FC Erzgebirge Aue',
     template: '%s | KumpelApp',
@@ -25,7 +46,7 @@ export const metadata: Metadata = {
   openGraph: {
     type: 'website',
     locale: 'de_DE',
-    url: 'https://kumpelapp.vercel.app',
+    url: appUrl,
     siteName: 'KumpelApp',
     title: 'KumpelApp - FC Erzgebirge Aue',
     description: 'Die ultimative Fan-App für den FC Erzgebirge Aue',
@@ -53,7 +74,7 @@ export const metadata: Metadata = {
 }
 
 export const viewport: Viewport = {
-  themeColor: '#5C2D91',
+  themeColor: '#52388B',
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
@@ -65,12 +86,17 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="de" className={`${inter.variable} h-full antialiased`} data-theme="dark">
-      <body className="min-h-full flex flex-col bg-background text-foreground">
+    <html
+      lang="de"
+      className={`${inter.variable} ${manrope.variable} ${barlowCondensed.variable} h-full antialiased`}
+      data-theme="dark"
+    >
+      <body className="min-h-full flex flex-col bg-background text-foreground pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <a href="#main-content" className="skip-link">
           Zum Hauptinhalt springen
         </a>
         <Providers>{children}</Providers>
+        <MobileBottomNav />
         <Toaster />
         <ServiceWorkerRegister />
       </body>
