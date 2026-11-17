@@ -67,7 +67,8 @@ export function OfflineBanner() {
   return (
     <div
       className={cn(
-        'pointer-events-none fixed inset-x-0 bottom-0 z-[70] px-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] sm:px-4 sm:pb-4',
+        'pointer-events-none fixed inset-x-0 z-[70] px-3 sm:px-4',
+        'bottom-[calc(4.75rem+env(safe-area-inset-bottom))] lg:bottom-4',
         'animate-fc-slide-down motion-reduce:animate-none'
       )}
       aria-live={offline ? 'assertive' : 'polite'}
@@ -75,7 +76,7 @@ export function OfflineBanner() {
     >
       <div
         className={cn(
-          'pointer-events-auto mx-auto flex w-full max-w-xl items-start gap-3 rounded-2xl border px-4 py-3 text-sm text-white shadow-lg shadow-black/25 ring-1 ring-inset backdrop-blur-md',
+          'pointer-events-auto mx-auto flex w-full max-w-xl items-start gap-3 rounded-2xl border px-4 py-3 text-sm text-white shadow-lg shadow-black/30 ring-1 ring-inset backdrop-blur-md',
           offline
             ? 'border-white/15 bg-fc-loss/95 ring-white/5'
             : 'border-white/15 bg-fc-win/95 ring-white/5'
@@ -83,7 +84,10 @@ export function OfflineBanner() {
         role={offline ? 'alert' : 'status'}
       >
         <span
-          className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/12 ring-1 ring-inset ring-white/10"
+          className={cn(
+            'mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-white/12 ring-1 ring-inset ring-white/10',
+            offline && 'motion-safe:animate-pulse motion-reduce:animate-none'
+          )}
           aria-hidden="true"
         >
           {offline ? <WifiOff className="h-4 w-4" /> : <Wifi className="h-4 w-4" />}
