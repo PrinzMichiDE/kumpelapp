@@ -158,16 +158,19 @@ export function UpcomingAueMilestones() {
       </div>
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         {upcoming.map(({ event, next }) => (
-          <Card key={`${event.year}-${event.month}-${event.day}-${event.title}`} className="border-fc-border/70 transition-[border-color,box-shadow] duration-200 hover:border-fc-violet/35 hover:shadow-md hover:shadow-fc-violet/5">
+          <Card
+            key={`${event.year}-${event.month}-${event.day}-${event.title}`}
+            className="group border-fc-border/70 transition-[border-color,box-shadow,transform] duration-200 hover:-translate-y-0.5 hover:border-fc-violet/35 hover:shadow-md hover:shadow-fc-violet/10"
+          >
             <CardContent className="pt-5">
               <div className="flex items-center justify-between gap-2">
-                <span className="rounded-full border border-fc-violet/25 bg-fc-violet/10 px-2.5 py-1 text-xs font-semibold text-fc-violet-light">
+                <span className="rounded-full border border-fc-violet/25 bg-fc-violet/10 px-2.5 py-1 text-xs font-semibold text-fc-violet-light transition-colors duration-200 group-hover:border-fc-violet/40 group-hover:bg-fc-violet/15">
                   {String(next.getDate()).padStart(2, '0')}.{String(next.getMonth() + 1).padStart(2, '0')}.
                 </span>
                 <span className="text-xs font-medium text-fc-fg/55">{categoryLabel(event.category)}</span>
               </div>
               <p className="mt-3 text-lg font-bold tabular-nums text-fc-violet">{event.year}</p>
-              <p className="mt-1 font-semibold leading-snug text-fc-fg">{event.title}</p>
+              <p className="mt-1 font-semibold leading-snug text-fc-fg transition-colors duration-200 group-hover:text-white">{event.title}</p>
               <p className="mt-2 text-sm leading-relaxed text-fc-fg/70 line-clamp-3">{event.description}</p>
             </CardContent>
           </Card>
