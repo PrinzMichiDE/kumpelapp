@@ -97,7 +97,7 @@ export default async function FanclubsPage({ searchParams }: Props) {
                           {fc.city || 'Ort unbekannt'}
                         </p>
                         {fc.contactUrl ? (
-                          <a href={fc.contactUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-fc-violet hover:text-fc-violet-light rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet">
+                          <a href={fc.contactUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-medium text-fc-violet transition-colors duration-200 hover:text-fc-violet-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface">
                             Kontakt / Website <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         ) : (
