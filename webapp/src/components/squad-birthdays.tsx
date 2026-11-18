@@ -28,10 +28,10 @@ function BirthdayRow({
   return (
     <li
       className={cn(
-        'flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5',
+        'flex items-center justify-between gap-3 rounded-lg border px-3 py-2.5 transition-[border-color,background-color] duration-200',
         highlight
-          ? 'border-fc-violet/30 bg-fc-violet/[0.12]'
-          : 'border-fc-border/60 bg-fc-bg/20',
+          ? 'border-fc-violet/30 bg-fc-violet/[0.12] hover:border-fc-violet/40 hover:bg-fc-violet/[0.16]'
+          : 'border-fc-border/60 bg-fc-bg/20 hover:border-fc-violet/25 hover:bg-fc-bg/30',
       )}
     >
       <div className="min-w-0 flex-1">
