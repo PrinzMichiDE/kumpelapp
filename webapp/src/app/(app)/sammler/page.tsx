@@ -47,7 +47,7 @@ export default async function SammlerPage() {
           </div>
           <Link
             href="/auswaerts"
-            className="inline-flex items-center justify-center rounded-xl border border-fc-border bg-fc-surface/60 px-4 py-2.5 text-sm font-semibold text-fc-fg transition-colors hover:border-fc-violet/40 hover:bg-fc-violet/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
+            className="inline-flex min-h-11 items-center justify-center rounded-xl border border-fc-border bg-fc-surface/60 px-4 py-2.5 text-sm font-semibold text-fc-fg transition-colors hover:border-fc-violet/40 hover:bg-fc-violet/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
           >
             Zum Auswärts-Guide
           </Link>
