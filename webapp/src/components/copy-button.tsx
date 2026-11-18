@@ -44,7 +44,7 @@ export function CopyButton({
       onClick={onCopy}
       className={cn(
         'inline-flex items-center justify-center gap-1.5 rounded-md border font-medium transition-[border-color,background-color,color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg active:scale-[0.98]',
-        size === 'sm' ? 'min-h-8 px-2 py-1 text-[11px]' : 'min-h-9 px-2.5 py-1.5 text-xs',
+        size === 'sm' ? 'min-h-10 px-2.5 py-1.5 text-xs' : 'min-h-11 px-3 py-2 text-xs',
         copied
           ? 'border-fc-win/30 bg-fc-win/10 text-fc-win'
           : 'border-fc-border/70 bg-fc-bg/40 text-fc-fg/70 hover:border-fc-violet/40 hover:bg-fc-violet/10 hover:text-fc-fg',
