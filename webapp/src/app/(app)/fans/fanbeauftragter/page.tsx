@@ -73,17 +73,17 @@ export default async function FanbeauftragterPage() {
                     {c.note ? <p className="mb-3 text-sm leading-relaxed text-fc-fg/70">{c.note}</p> : null}
                     <div className="flex flex-wrap gap-x-5 gap-y-2 text-sm text-fc-fg/75">
                       {c.email ? (
-                        <a href={`mailto:${c.email}`} className="inline-flex items-center gap-1.5 hover:text-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet rounded">
+                        <a href={`mailto:${c.email}`} className="inline-flex items-center gap-1.5 rounded-md transition-colors duration-200 hover:text-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface">
                           <Mail className="h-4 w-4" aria-hidden="true" /> {c.email}
                         </a>
                       ) : null}
                       {c.phone ? (
-                        <a href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 hover:text-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet rounded">
+                        <a href={`tel:${c.phone}`} className="inline-flex items-center gap-1.5 rounded-md transition-colors duration-200 hover:text-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface">
                           <Phone className="h-4 w-4" aria-hidden="true" /> {c.phone}
                         </a>
                       ) : null}
                       {c.url ? (
-                        <a href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 hover:text-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet rounded">
+                        <a href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1.5 rounded-md transition-colors duration-200 hover:text-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface">
                           <Globe className="h-4 w-4" aria-hidden="true" /> Website
                         </a>
                       ) : null}
