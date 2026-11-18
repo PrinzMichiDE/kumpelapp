@@ -15,9 +15,11 @@ export default async function TicketsPage() {
     return (
       <main id="main-content" className="flex-1">
         <div className="mx-auto max-w-3xl px-4 py-10 sm:px-6">
-          <h1 className="text-3xl font-bold text-fc-fg">Tickets & Wallet</h1>
+          <h1 className="text-3xl font-bold text-fc-fg">Tickets &amp; Wallet</h1>
           <p className="mt-3 text-fc-fg/70">Melde dich an, um Tickets zu verwalten, PDFs zu importieren und Wallet-Pässe vorzubereiten.</p>
-          <Link href="/login?callbackUrl=/tickets"><Button className="mt-6">Anmelden</Button></Link>
+          <Button className="mt-6" asChild>
+            <Link href="/login?callbackUrl=/tickets">Anmelden</Link>
+          </Button>
         </div>
       </main>
     )
@@ -30,21 +32,24 @@ export default async function TicketsPage() {
       <div className="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <h1 className="text-3xl font-bold text-fc-fg">Tickets & Wallet</h1>
+            <h1 className="text-3xl font-bold text-fc-fg">Tickets &amp; Wallet</h1>
             <p className="mt-2 text-fc-fg/70">Assistenz-Funktion: PDF importieren, Daten prüfen, Wallet wo möglich nutzen. Offizieller Verkauf bleibt beim Anbieter.</p>
           </div>
-          <a href="https://customer59.ticketing.cloud.sap/shop?shopid=103" target="_blank" rel="noopener noreferrer">
-            <Button variant="outline" className="gap-2">Offizieller Ticketshop <ExternalLink className="h-4 w-4" /></Button>
-          </a>
+          <Button variant="outline" className="gap-2" asChild>
+            <a href="https://customer59.ticketing.cloud.sap/shop?shopid=103" target="_blank" rel="noopener noreferrer">
+              Offizieller Ticketshop <ExternalLink className="h-4 w-4" aria-hidden="true" />
+            </a>
+          </Button>
         </div>
 
         <Card className="mt-8 border-fc-border/70">
           <CardHeader><CardTitle className="flex items-center gap-2"><Upload className="h-5 w-5 text-fc-violet" aria-hidden="true" /> Ticket-PDF importieren</CardTitle></CardHeader>
           <CardContent>
             <form action="/api/v1/tickets/parse" method="post" encType="multipart/form-data" className="flex flex-col gap-4 sm:flex-row sm:items-end">
-              <label className="flex flex-1 flex-col gap-1.5 text-sm">
+              <label htmlFor="ticket-pdf" className="flex flex-1 flex-col gap-1.5 text-sm">
                 <span className="font-medium text-fc-fg/80">PDF-Datei</span>
                 <input
+                  id="ticket-pdf"
                   type="file"
                   name="file"
                   accept="application/pdf"
@@ -76,7 +81,13 @@ export default async function TicketsPage() {
                   </div>
                 </div>
                 <div className="flex gap-2">
-                  {t.pdfUrl ? <a href={t.pdfUrl} target="_blank" rel="noopener noreferrer"><Button variant="outline" size="sm">PDF</Button></a> : null}
+                  {t.pdfUrl ? (
+                    <Button variant="outline" size="sm" asChild>
+                      <a href={t.pdfUrl} target="_blank" rel="noopener noreferrer">
+                        PDF
+                      </a>
+                    </Button>
+                  ) : null}
                 </div>
               </CardContent>
             </Card>
