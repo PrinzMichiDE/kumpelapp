@@ -116,7 +116,7 @@ export default async function NewsPage({
               </Link>
             )
           })}
-          <span className="ml-auto text-sm text-fc-fg/60">
+          <span className="basis-full pt-1 text-sm tabular-nums text-fc-fg/60 sm:basis-auto sm:pt-0 sm:ml-auto">
             {items.length} {items.length === 1 ? 'Meldung' : 'Meldungen'} geladen
           </span>
         </div>
