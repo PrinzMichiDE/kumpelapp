@@ -33,7 +33,7 @@ export function MobileBottomNav() {
                 href={item.href}
                 aria-current={active ? 'page' : undefined}
                 className={cn(
-                  'group relative flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1.5 text-[11px] font-semibold transition-[color,background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-inset active:scale-[0.98]',
+                  'group relative flex min-h-14 flex-col items-center justify-center gap-0.5 rounded-md px-2 py-1.5 text-xs font-semibold transition-[color,background-color,transform] duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-inset active:scale-[0.98]',
                   active
                     ? 'bg-fc-veilchen/15 text-fc-licht'
                     : 'text-fc-asche hover:bg-fc-granit/70 hover:text-fc-fg'
