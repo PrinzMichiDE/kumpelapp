@@ -176,12 +176,20 @@ export function ScoreHero({
               Deine Fan-App für den FC Erzgebirge Aue – Spieltag, Tabelle, Tradition und alles,
               was du als Veilchen brauchst.
             </p>
-            <Link
-              href="/spielplan"
-              className="mt-7 inline-flex min-h-11 items-center bg-fc-veilchen px-6 text-sm font-bold text-white transition-[background-color,transform,box-shadow] duration-200 hover:bg-fc-violet hover:shadow-[0_0_0_1px_rgba(203,174,99,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-offset-2 focus-visible:ring-offset-fc-schacht active:translate-y-px"
-            >
-              Zum Spielplan
-            </Link>
+            <div className="mt-7 flex flex-wrap items-center justify-center gap-2">
+              <Link
+                href="/spielplan"
+                className="inline-flex min-h-11 items-center bg-fc-veilchen px-6 text-sm font-bold text-white transition-[background-color,transform,box-shadow] duration-200 hover:bg-fc-violet hover:shadow-[0_0_0_1px_rgba(203,174,99,0.18)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-offset-2 focus-visible:ring-offset-fc-schacht active:translate-y-px"
+              >
+                Zum Spielplan
+              </Link>
+              <Link
+                href="/news"
+                className="inline-flex min-h-11 items-center gap-2 border border-fc-erz px-5 text-sm font-semibold text-fc-fg transition-[border-color,background-color,color,transform] duration-200 hover:border-fc-licht/50 hover:bg-fc-granit/70 hover:text-fc-licht focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-offset-2 focus-visible:ring-offset-fc-schacht active:translate-y-px"
+              >
+                Aktuelles lesen <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </div>
           </div>
         )}
       </div>
