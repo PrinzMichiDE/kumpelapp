@@ -89,10 +89,22 @@ export function DataMeta({
     <div className={cn('rounded-xl border border-fc-border/70 bg-fc-surface/40', compact ? 'p-2.5' : 'p-3 sm:p-4', className)}>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-2 text-xs sm:text-sm text-fc-fg/70">
         {source ? (
-          <span className="inline-flex items-center gap-1.5"><Database className="h-3.5 w-3.5 text-fc-fg/50" aria-hidden="true" /><span><span className="text-fc-fg/55">Quelle:</span> <span className="text-fc-fg/80">{source}</span></span></span>
+          <span className="inline-flex min-w-0 max-w-full items-start gap-1.5">
+            <Database className="mt-0.5 h-3.5 w-3.5 shrink-0 text-fc-fg/50" aria-hidden="true" />
+            <span className="min-w-0 break-words">
+              <span className="text-fc-fg/55">Quelle:</span>{' '}
+              <span className="text-fc-fg/80">{source}</span>
+            </span>
+          </span>
         ) : null}
         {updated ? (
-          <span className="inline-flex items-center gap-1.5"><Clock className="h-3.5 w-3.5 text-fc-fg/50" aria-hidden="true" /><span><span className="text-fc-fg/55">Stand:</span> <span className="text-fc-fg/80">{updated}</span></span></span>
+          <span className="inline-flex min-w-0 max-w-full items-start gap-1.5">
+            <Clock className="mt-0.5 h-3.5 w-3.5 shrink-0 text-fc-fg/50" aria-hidden="true" />
+            <span className="min-w-0 break-words">
+              <span className="text-fc-fg/55">Stand:</span>{' '}
+              <span className="text-fc-fg/80">{updated}</span>
+            </span>
+          </span>
         ) : null}
         {reviewStatus ? <ReviewStatusBadge status={reviewStatus} /> : null}
         {capabilityLabel ? <CapabilityBadge label={capabilityLabel} tone={capabilityTone} /> : null}
