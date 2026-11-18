@@ -356,19 +356,19 @@ export default async function TabellePage() {
 
         <div className="mt-6 grid grid-cols-2 gap-4 text-sm text-fc-fg/60 md:grid-cols-4">
           <div className="flex items-center gap-2">
-            <TrendingUp className="h-4 w-4 text-fc-win" />
+            <TrendingUp className="h-4 w-4 text-fc-win" aria-hidden="true" />
             <span>S = Sieg</span>
           </div>
           <div className="flex items-center gap-2">
-            <Minus className="h-4 w-4 text-fc-draw" />
+            <Minus className="h-4 w-4 text-fc-draw" aria-hidden="true" />
             <span>U = Unentschieden</span>
           </div>
           <div className="flex items-center gap-2">
-            <TrendingDown className="h-4 w-4 text-fc-loss" />
+            <TrendingDown className="h-4 w-4 text-fc-loss" aria-hidden="true" />
             <span>N = Niederlage</span>
           </div>
           <div className="flex items-center gap-2">
-            <Trophy className="h-4 w-4 text-fc-violet" />
+            <Trophy className="h-4 w-4 text-fc-violet" aria-hidden="true" />
             <span>Form = Letzte 5 Spiele</span>
           </div>
         </div>
