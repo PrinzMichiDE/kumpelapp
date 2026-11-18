@@ -189,7 +189,7 @@ export default async function FansPage() {
                           {fc.city || 'Ort unbekannt'}
                         </p>
                         {fc.contactUrl ? (
-                          <a href={fc.contactUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-fc-violet hover:text-fc-violet-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface rounded">
+                          <a href={fc.contactUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-medium text-fc-violet transition-colors duration-200 hover:text-fc-violet-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface">
                             Kontakt <ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />
                           </a>
                         ) : null}
@@ -242,9 +242,9 @@ export default async function FansPage() {
                         <li key={c.id} className="rounded-lg border border-fc-border/60 bg-fc-bg/30 p-3">
                           <p className="font-medium text-fc-fg">{c.role}{c.name ? ` – ${c.name}` : ''}</p>
                           <div className="mt-1 flex flex-wrap gap-x-4 gap-y-1 text-sm text-fc-fg/65">
-                            {c.email && <a href={`mailto:${c.email}`} className="inline-flex items-center gap-1 hover:text-fc-violet"><Mail className="h-3.5 w-3.5" aria-hidden="true" />{c.email}</a>}
-                            {c.phone && <a href={`tel:${c.phone}`} className="inline-flex items-center gap-1 hover:text-fc-violet"><Phone className="h-3.5 w-3.5" aria-hidden="true" />{c.phone}</a>}
-                            {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 hover:text-fc-violet"><Globe className="h-3.5 w-3.5" aria-hidden="true" />Website</a>}
+                            {c.email && <a href={`mailto:${c.email}`} className="inline-flex items-center gap-1 rounded-md transition-colors duration-200 hover:text-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface"><Mail className="h-3.5 w-3.5" aria-hidden="true" />{c.email}</a>}
+                            {c.phone && <a href={`tel:${c.phone}`} className="inline-flex items-center gap-1 rounded-md transition-colors duration-200 hover:text-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface"><Phone className="h-3.5 w-3.5" aria-hidden="true" />{c.phone}</a>}
+                            {c.url && <a href={c.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 rounded-md transition-colors duration-200 hover:text-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface"><Globe className="h-3.5 w-3.5" aria-hidden="true" />Website</a>}
                           </div>
                         </li>
                       ))}
@@ -263,7 +263,7 @@ export default async function FansPage() {
                         <li key={d.id} className="rounded-lg border border-fc-border/60 bg-fc-bg/30 p-3">
                           <p className="font-medium text-fc-fg">{d.name}</p>
                           {d.description && <p className="mt-1 text-sm text-fc-fg/65">{d.description}</p>}
-                          {d.contactUrl && <a href={d.contactUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 text-sm font-medium text-fc-violet hover:text-fc-violet-light"><ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />Mehr Infos</a>}
+                          {d.contactUrl && <a href={d.contactUrl} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 rounded-md text-sm font-medium text-fc-violet transition-colors duration-200 hover:text-fc-violet-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface"><ExternalLink className="h-3.5 w-3.5" aria-hidden="true" />Mehr Infos</a>}
                         </li>
                       ))}
                     </ul>
