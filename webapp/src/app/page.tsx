@@ -169,7 +169,7 @@ export default async function HomePage() {
 
         <section aria-label="Überblick" className="bg-fc-surface/40 py-12 sm:py-16">
           <div className="mx-auto grid max-w-7xl gap-5 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
-            <div className="border border-fc-erz bg-fc-schacht/60 p-6">
+            <div className="border border-fc-erz bg-fc-schacht/60 p-6 transition-[border-color,box-shadow] duration-200 hover:border-fc-licht/30 hover:shadow-[0_16px_32px_-24px_rgba(0,0,0,0.7)] focus-within:border-fc-licht/30">
               <p className="fc-label text-fc-licht">Tabelle</p>
               <p className="fc-score mt-4 text-4xl text-fc-fg">
                 {standing ? `${standing.position}.` : '–'}
@@ -177,12 +177,12 @@ export default async function HomePage() {
               <p className="mt-1 text-sm text-fc-asche">
                 {standing ? `${standing.points} Punkte aus ${standing.played} Spielen` : 'Noch keine Daten'}
               </p>
-              <Link href="/tabelle" className="mt-5 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-fc-licht hover:underline">
+              <Link href="/tabelle" className="mt-5 inline-flex min-h-11 items-center gap-1 text-xs font-bold uppercase tracking-wide text-fc-licht transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-offset-2 focus-visible:ring-offset-fc-schacht">
                 Zur Tabelle <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
 
-            <div className="border border-fc-erz bg-fc-schacht/60 p-6">
+            <div className="border border-fc-erz bg-fc-schacht/60 p-6 transition-[border-color,box-shadow] duration-200 hover:border-fc-licht/30 hover:shadow-[0_16px_32px_-24px_rgba(0,0,0,0.7)] focus-within:border-fc-licht/30">
               <p className="fc-label flex items-center gap-1.5 text-fc-licht">
                 <Newspaper className="h-3.5 w-3.5" aria-hidden="true" /> Spielbegegnungen
               </p>
@@ -190,11 +190,11 @@ export default async function HomePage() {
                 <ul className="mt-4 divide-y divide-fc-erz/70">
                   {otherFixtures.map((match) => (
                     <li key={match.id}>
-                      <Link href={`/spiel/${match.id}`} className="flex items-center justify-between gap-3 py-2.5 text-sm transition-colors hover:text-fc-licht">
+                      <Link href={`/spiel/${match.id}`} className="flex min-h-11 items-center justify-between gap-3 py-2.5 text-sm transition-colors hover:text-fc-licht focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fc-licht">
                         <span className="min-w-0 truncate text-fc-fg">
                           {match.homeTeam} <span className="text-fc-asche/50">–</span> {match.awayTeam}
                         </span>
-                        <span className="shrink-0 text-[11px] font-semibold text-fc-asche">
+                        <span className="shrink-0 text-xs font-semibold text-fc-asche">
                           {match.kickoff.toLocaleDateString('de-DE', { day: '2-digit', month: '2-digit' })}
                         </span>
                       </Link>
@@ -204,7 +204,7 @@ export default async function HomePage() {
               ) : (
                 <p className="mt-4 text-sm text-fc-asche">Keine weiteren Termine geladen.</p>
               )}
-              <Link href="/spielplan" className="mt-3 inline-flex items-center gap-1 text-xs font-bold uppercase tracking-wide text-fc-licht hover:underline">
+              <Link href="/spielplan" className="mt-3 inline-flex min-h-11 items-center gap-1 text-xs font-bold uppercase tracking-wide text-fc-licht transition-colors hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-offset-2 focus-visible:ring-offset-fc-schacht">
                 Alle Termine <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
               </Link>
             </div>
