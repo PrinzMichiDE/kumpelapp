@@ -112,7 +112,7 @@ export function OfflineBanner() {
           <button
             type="button"
             onClick={() => setDismissedOffline(true)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-fc-loss/95"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-fc-loss/95"
             aria-label="Offline-Hinweis ausblenden"
           >
             <X className="h-4 w-4" aria-hidden="true" />
@@ -121,7 +121,7 @@ export function OfflineBanner() {
           <button
             type="button"
             onClick={() => setShowBackOnline(false)}
-            className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-fc-win/95"
+            className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-fc-win/95"
             aria-label="Hinweis schließen"
           >
             <X className="h-4 w-4" aria-hidden="true" />
