@@ -39,7 +39,7 @@ export function BrandMark({
       {showName ? (
         <span className="flex flex-col leading-none">
           <span className="fc-display text-xl text-fc-fg transition-colors duration-200 group-hover:text-white">KumpelApp</span>
-          <span className="fc-label mt-1 text-[9px] text-fc-licht/80 transition-colors duration-200 group-hover:text-fc-licht">Im Schacht brennt Licht</span>
+          <span className="fc-label mt-1 text-[10px] text-fc-licht/80 transition-colors duration-200 group-hover:text-fc-licht">Im Schacht brennt Licht</span>
         </span>
       ) : null}
     </Link>
