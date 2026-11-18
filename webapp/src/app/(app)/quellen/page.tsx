@@ -73,7 +73,7 @@ export default function QuellenPage() {
                       href={s.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 text-sm font-medium text-fc-violet hover:text-fc-violet-light"
+                      className="inline-flex items-center gap-1 rounded-md text-sm font-medium text-fc-violet transition-colors duration-200 hover:text-fc-violet-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface"
                     >
                       Website <ExternalLink className="h-4 w-4" aria-hidden="true" />
                     </a>
