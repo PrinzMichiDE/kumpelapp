@@ -199,7 +199,7 @@ export default async function TraditionPage() {
                 </div>
                 <Link
                   href="/quiz"
-                  className="inline-flex shrink-0 items-center justify-center rounded-xl bg-fc-violet px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-fc-violet/20 transition-[background-color,box-shadow,transform] duration-200 hover:bg-fc-violet-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg active:scale-[0.98]"
+                  className="inline-flex min-h-11 shrink-0 items-center justify-center rounded-xl bg-fc-violet px-5 py-3 text-sm font-semibold text-white shadow-sm shadow-fc-violet/20 transition-[background-color,box-shadow,transform] duration-200 hover:bg-fc-violet-dark focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg active:scale-[0.98]"
                 >
                   Quiz starten
                   <ArrowRight className="ml-2 h-4 w-4" aria-hidden="true" />
