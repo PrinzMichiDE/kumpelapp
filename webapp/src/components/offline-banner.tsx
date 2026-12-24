@@ -104,7 +104,16 @@ export function OfflineBanner() {
                 bleiben nutzbar.
               </>
             ) : (
-              <>Verbindung wiederhergestellt. Inhalte können aktualisiert werden.</>
+              <>
+                Verbindung wiederhergestellt.{' '}
+                <button
+                  type="button"
+                  onClick={() => window.location.reload()}
+                  className="font-semibold underline decoration-white/40 underline-offset-2 transition-colors hover:decoration-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-fc-win/95"
+                >
+                  Jetzt aktualisieren
+                </button>
+              </>
             )}
           </p>
         </div>
@@ -122,7 +131,7 @@ export function OfflineBanner() {
             type="button"
             onClick={() => setShowBackOnline(false)}
             className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg text-white/85 transition-colors hover:bg-white/10 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/70 focus-visible:ring-offset-2 focus-visible:ring-offset-fc-win/95"
-            aria-label="Hinweis schließen"
+            aria-label="Online-Hinweis schließen"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
