@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Calendar, Home, SearchX } from 'lucide-react'
-import { Card, CardContent } from '@kumpelapp/ui'
+import { ArrowUpRight, Calendar, Home, Newspaper, Table2 } from 'lucide-react'
 import { Footer } from '@/components/footer'
 import { Header } from '@/components/header'
 import { OfflineBanner } from '@/components/offline-banner'
@@ -16,16 +15,26 @@ const actions = [
   {
     href: '/',
     label: 'Zur Startseite',
-    description: 'Überblick, nächste Spiele und Highlights',
+    description: 'Überblick, nächstes Spiel und News',
     icon: Home,
-    primary: true,
   },
   {
     href: '/spielplan',
     label: 'Zum Spielplan',
-    description: 'Kommende und vergangene Begegnungen',
+    description: 'Alle Begegnungen der Saison',
     icon: Calendar,
-    primary: false,
+  },
+  {
+    href: '/tabelle',
+    label: 'Zur Tabelle',
+    description: 'Platzierung und Punkte im Blick',
+    icon: Table2,
+  },
+  {
+    href: '/news',
+    label: 'Zu den News',
+    description: 'Aktuelles rund um die Veilchen',
+    icon: Newspaper,
   },
 ] as const
 
@@ -36,57 +45,90 @@ export default function NotFound() {
       <Header />
       <main
         id="main-content"
-        className="flex flex-1 items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(124,63,191,0.14),_transparent_45%),linear-gradient(180deg,_rgba(15,10,20,1),_rgba(15,10,20,1))] px-4 py-12 sm:px-6 sm:py-16 lg:px-8"
+        className="relative flex flex-1 items-center overflow-hidden border-b border-fc-erz bg-fc-schacht px-4 py-14 sm:px-6 sm:py-20 lg:px-8"
       >
-        <div className="w-full max-w-2xl">
-          <Card className="overflow-hidden border-fc-border/80 bg-fc-surface/70 shadow-xl shadow-fc-violet/5 backdrop-blur-sm">
-            <CardContent className="p-6 text-center sm:p-10">
-              <div className="mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-2xl bg-fc-violet/12 ring-1 ring-inset ring-fc-violet/25">
-                <SearchX className="h-8 w-8 text-fc-violet" aria-hidden="true" />
-              </div>
-              <p className="text-sm font-semibold uppercase tracking-[0.18em] text-fc-violet/90">Fehler 404</p>
-              <h1 className="mt-2 text-3xl font-bold tracking-tight text-fc-fg sm:text-4xl">
-                Seite nicht gefunden
+        <div className="fc-schacht-texture pointer-events-none absolute inset-0" aria-hidden="true" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fc-licht/55 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -top-20 left-1/2 h-72 w-[min(44rem,100vw)] -translate-x-1/2 rounded-full bg-fc-veilchen/20 blur-3xl"
+        />
+
+        <div className="relative mx-auto w-full max-w-5xl">
+          <div className="grid gap-10 lg:grid-cols-[minmax(0,1.05fr)_minmax(0,0.95fr)] lg:items-end lg:gap-12">
+            <div>
+              <p className="fc-label text-fc-licht/90">Fehler 404</p>
+              <p
+                aria-hidden="true"
+                className="fc-display mt-3 text-[clamp(4.5rem,16vw,9rem)] leading-[0.82] text-fc-veilchen/25"
+              >
+                404
+              </p>
+              <h1 className="fc-display -mt-3 max-w-2xl text-4xl text-fc-fg sm:text-5xl lg:text-6xl">
+                Dieser Weg führt ins Leere.
               </h1>
-              <p className="mx-auto mt-3 max-w-lg text-sm leading-relaxed text-fc-fg/70 sm:text-base">
-                Die aufgerufene Seite existiert nicht, wurde verschoben oder ist vorübergehend nicht verfügbar.
-                Nutze eine der folgenden Optionen, um zurück zur KumpelApp zu finden.
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-fc-asche sm:text-lg">
+                Die Seite gibt es nicht, wurde verschoben oder der Link stimmt nicht mehr.
+                Kein Grund zur Sorge — hier findest du schnell zurück ins Spiel.
               </p>
 
-              <div className="mt-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="mt-8 flex flex-wrap gap-3">
+                <Link
+                  href="/"
+                  className="inline-flex min-h-12 items-center gap-2 bg-fc-veilchen px-6 text-sm font-bold text-white transition-colors hover:bg-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-offset-2 focus-visible:ring-offset-fc-schacht"
+                >
+                  <Home className="h-4 w-4" aria-hidden="true" />
+                  Zur Startseite
+                </Link>
+                <Link
+                  href="/spielplan"
+                  className="inline-flex min-h-12 items-center gap-2 border border-fc-licht/45 px-6 text-sm font-bold text-fc-licht transition-colors hover:bg-fc-licht/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-offset-2 focus-visible:ring-offset-fc-schacht"
+                >
+                  Zum Spielplan
+                  <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
+            </div>
+
+            <div className="border border-fc-erz/80 bg-fc-granit/20 p-5 backdrop-blur-sm sm:p-6">
+              <p className="fc-label text-fc-licht/90">Schnell weiter</p>
+              <ul className="mt-4 divide-y divide-fc-erz/70 border-y border-fc-erz/70">
                 {actions.map((action) => {
                   const Icon = action.icon
                   return (
-                    <Link
-                      key={action.href}
-                      href={action.href}
-                      className={
-                        action.primary
-                          ? 'group flex items-start gap-3 rounded-xl border border-fc-violet/35 bg-fc-violet/12 p-4 text-left transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-fc-violet/55 hover:bg-fc-violet/16 hover:shadow-lg hover:shadow-fc-violet/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-colors'
-                          : 'group flex items-start gap-3 rounded-xl border border-fc-border/80 bg-fc-bg/25 p-4 text-left transition-[transform,border-color,background-color,box-shadow] duration-200 hover:-translate-y-0.5 hover:border-fc-violet/35 hover:bg-fc-bg/40 hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-colors'
-                      }
-                    >
-                      <span
-                        className={
-                          action.primary
-                            ? 'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-fc-violet text-white shadow-sm'
-                            : 'flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-fc-violet/12 text-fc-violet ring-1 ring-inset ring-fc-violet/20 transition-colors group-hover:bg-fc-violet group-hover:text-white'
-                        }
+                    <li key={action.href}>
+                      <Link
+                        href={action.href}
+                        className="group flex min-h-14 items-start gap-4 py-4 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-fc-licht"
                       >
-                        <Icon className="h-5 w-5" aria-hidden="true" />
-                      </span>
-                      <span className="min-w-0">
-                        <span className="block font-semibold text-fc-fg">{action.label}</span>
-                        <span className="mt-0.5 block text-sm leading-relaxed text-fc-fg/65">
-                          {action.description}
+                        <span className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center border border-fc-erz bg-fc-schacht/70 text-fc-licht transition-[border-color,background-color,color] duration-200 group-hover:border-fc-licht/40 group-hover:bg-fc-veilchen/20">
+                          <Icon className="h-4 w-4" aria-hidden="true" />
                         </span>
-                      </span>
-                    </Link>
+                        <span className="min-w-0 flex-1">
+                          <span className="flex items-center gap-2 text-sm font-semibold text-fc-fg transition-colors group-hover:text-fc-licht">
+                            {action.label}
+                            <ArrowUpRight
+                              className="h-3.5 w-3.5 text-fc-asche/60 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-fc-licht motion-reduce:transform-none"
+                              aria-hidden="true"
+                            />
+                          </span>
+                          <span className="mt-1 block text-sm leading-relaxed text-fc-asche">
+                            {action.description}
+                          </span>
+                        </span>
+                      </Link>
+                    </li>
                   )
                 })}
-              </div>
-            </CardContent>
-          </Card>
+              </ul>
+              <p className="mt-4 text-xs leading-relaxed text-fc-asche/75">
+                Tipp: Wenn du einem alten Lesezeichen gefolgt bist, findest du den Inhalt meist über Startseite oder Spielplan.
+              </p>
+            </div>
+          </div>
         </div>
       </main>
       <Footer />

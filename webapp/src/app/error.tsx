@@ -12,49 +12,53 @@ export default function Error({
   reset: () => void
 }) {
   useEffect(() => {
-    // Log for debugging; avoid exposing details to users.
     console.error(error)
   }, [error])
 
   return (
     <main
       id="main-content"
-      className="flex min-h-[60vh] flex-1 items-center justify-center bg-[radial-gradient(circle_at_top,_rgba(124,63,191,0.12),_transparent_45%)] px-4 py-12 sm:px-6 lg:px-8"
+      className="relative flex min-h-[60vh] flex-1 items-center justify-center overflow-hidden bg-fc-schacht px-4 py-14 sm:px-6 lg:px-8"
     >
+      <div className="fc-schacht-texture pointer-events-none absolute inset-0" aria-hidden="true" />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-fc-loss/45 to-transparent"
+      />
+
       <div
         role="alert"
         aria-live="assertive"
-        className="w-full max-w-xl rounded-2xl border border-fc-border/80 bg-fc-surface/85 p-6 text-center shadow-xl shadow-fc-violet/5 backdrop-blur-sm sm:p-8"
+        className="relative w-full max-w-xl border border-fc-erz/80 bg-fc-granit/25 p-6 text-center backdrop-blur-sm sm:p-8"
       >
-        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-fc-loss/12 ring-1 ring-inset ring-fc-loss/25">
+        <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center border border-fc-loss/35 bg-fc-loss/10">
           <AlertTriangle className="h-7 w-7 text-fc-loss" aria-hidden="true" />
         </div>
-        <p className="text-sm font-semibold uppercase tracking-[0.16em] text-fc-loss/90">Unerwarteter Fehler</p>
-        <h1 className="mt-2 text-2xl font-bold tracking-tight text-fc-fg sm:text-3xl">
-          Etwas ist schiefgelaufen
+        <p className="fc-label text-fc-loss/90">Unerwarteter Fehler</p>
+        <h1 className="fc-display mt-3 text-3xl text-fc-fg sm:text-4xl">
+          Hier ist etwas ins Stocken geraten.
         </h1>
-        <p className="mt-3 text-sm leading-relaxed text-fc-fg/70 sm:text-base">
-          Beim Laden dieser Ansicht ist ein Problem aufgetreten. Du kannst es erneut versuchen oder zur Startseite
-          zurückkehren.
+        <p className="mx-auto mt-4 max-w-md text-sm leading-relaxed text-fc-asche sm:text-base">
+          Beim Laden dieser Ansicht ist ein Problem aufgetreten. Versuch es erneut oder geh zurück zur Startseite.
         </p>
         {error.digest ? (
-          <p className="mt-3 text-xs text-fc-fg/45">
-            Fehlercode: <span className="font-mono">{error.digest}</span>
+          <p className="mt-4 text-xs text-fc-asche/70">
+            Fehlercode: <span className="font-mono tabular-nums text-fc-asche">{error.digest}</span>
           </p>
         ) : null}
 
-        <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
           <button
             type="button"
             onClick={reset}
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl bg-fc-violet px-5 py-3 text-sm font-semibold text-white shadow-sm transition-[background-color,transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:bg-fc-violet-light hover:shadow-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-colors"
+            className="inline-flex min-h-12 items-center justify-center gap-2 bg-fc-veilchen px-6 text-sm font-bold text-white transition-colors hover:bg-fc-violet focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-offset-2 focus-visible:ring-offset-fc-schacht"
           >
             <RotateCcw className="h-4 w-4" aria-hidden="true" />
             Erneut versuchen
           </button>
           <Link
             href="/"
-            className="inline-flex min-h-11 items-center justify-center gap-2 rounded-xl border border-fc-border/80 bg-fc-bg/30 px-5 py-3 text-sm font-semibold text-fc-fg transition-[border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-fc-violet/35 hover:bg-fc-bg/45 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-surface active:translate-y-0 motion-reduce:transform-none motion-reduce:transition-colors"
+            className="inline-flex min-h-12 items-center justify-center gap-2 border border-fc-licht/45 px-6 text-sm font-bold text-fc-licht transition-colors hover:bg-fc-licht/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-licht focus-visible:ring-offset-2 focus-visible:ring-offset-fc-schacht"
           >
             <Home className="h-4 w-4" aria-hidden="true" />
             Zur Startseite
