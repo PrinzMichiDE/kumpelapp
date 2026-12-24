@@ -163,7 +163,14 @@ export function Header() {
   const pathname = usePathname()
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
   const [openGroup, setOpenGroup] = useState<string | null>(null)
+  const [prevPathname, setPrevPathname] = useState(pathname)
   const desktopNavRef = useRef<HTMLUListElement | null>(null)
+
+  if (prevPathname !== pathname) {
+    setPrevPathname(pathname)
+    setMobileMenuOpen(false)
+    setOpenGroup(null)
+  }
 
   useEffect(() => {
     if (!mobileMenuOpen) return
@@ -173,11 +180,6 @@ export function Header() {
     document.addEventListener('keydown', onKeyDown)
     return () => document.removeEventListener('keydown', onKeyDown)
   }, [mobileMenuOpen])
-
-  useEffect(() => {
-    setMobileMenuOpen(false)
-    setOpenGroup(null)
-  }, [pathname])
 
   useEffect(() => {
     if (!openGroup) return
@@ -240,7 +242,15 @@ export function Header() {
             const isOpen = openGroup === group.label
             const menuId = `desktop-menu-${group.label.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`
             return (
-              <li key={group.label} className="relative">
+              <li
+                key={group.label}
+                className="relative"
+                onBlur={(event) => {
+                  if (!event.currentTarget.contains(event.relatedTarget as Node | null)) {
+                    setOpenGroup((current) => (current === group.label ? null : current))
+                  }
+                }}
+              >
                 <div className="flex items-center">
                   <Link
                     href={group.href}
