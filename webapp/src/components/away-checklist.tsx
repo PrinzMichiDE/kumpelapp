@@ -1,7 +1,7 @@
 'use client'
 
 import { useMemo, useState, useSyncExternalStore } from 'react'
-import { Check, CheckCircle2, Circle, Copy, Home, ListChecks, MapPin, RotateCcw, Sparkles } from 'lucide-react'
+import { Check, CheckCircle2, Circle, Copy, Home, ListChecks, MapPin, Printer, RotateCcw, Sparkles } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@kumpelapp/ui'
 import { cn } from '@kumpelapp/utils'
 
@@ -193,6 +193,15 @@ export function AwayChecklist({
             >
               {copied ? <Check className="h-3.5 w-3.5 text-fc-win" aria-hidden="true" /> : <Copy className="h-3.5 w-3.5" aria-hidden="true" />}
               {copied ? 'Kopiert' : 'Kopieren'}
+            </button>
+            <button
+              type="button"
+              onClick={() => window.print()}
+              className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-fc-border bg-fc-bg/40 px-3 py-2 text-xs font-medium text-fc-fg/75 transition-[border-color,background-color,color] duration-200 hover:border-fc-violet/35 hover:bg-fc-violet/10 hover:text-fc-fg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
+              aria-label="Checkliste drucken"
+            >
+              <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+              Drucken
             </button>
             <button
               type="button"
