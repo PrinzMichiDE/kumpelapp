@@ -5,9 +5,9 @@ import { Card, CardContent, CardHeader, CardTitle } from '@kumpelapp/ui'
 import { AwayChecklist } from '@/components/away-checklist'
 
 export const metadata: Metadata = {
-  title: 'Auswärts-Checkliste',
+  title: 'Matchday-Checkliste',
   description:
-    'Packliste für Aue-Auswärtsfahrten: Ticket, Anfahrt, Wetter, Einlass und Fan-Utensilien – lokal auf deinem Gerät gespeichert.',
+    'Packliste für Aue-Auswärtsfahrten und Heimspiele: Ticket, Anfahrt, Wetter, Einlass und Fan-Utensilien – lokal auf deinem Gerät gespeichert.',
 }
 
 const quickTips = [
@@ -59,10 +59,10 @@ export default function AuswaertsChecklistePage() {
         </div>
 
         <div className="mb-8 max-w-3xl">
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-fc-violet-light/80">Auswärtsfahrer-Tool</p>
-          <h1 className="mt-2 text-3xl font-bold tracking-tight text-fc-fg md:text-4xl">Auswärts-Checkliste</h1>
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-fc-violet-light/80">Matchday-Tool</p>
+          <h1 className="mt-2 text-3xl font-bold tracking-tight text-fc-fg md:text-4xl">Matchday-Checkliste</h1>
           <p className="mt-3 text-base leading-relaxed text-fc-fg/72">
-            Alles Wichtige für die Fahrt mit den Veilchen – von Ticket bis Rückfahrt. Hake Punkte ab, damit am Spieltag nichts fehlt.
+            Alles Wichtige für Auswärtsfahrt oder Heimspiel – von Ticket bis Rückfahrt. Hake Punkte ab, damit am Spieltag nichts fehlt.
           </p>
         </div>
 

@@ -8,7 +8,7 @@ const footerLinks = {
     { name: 'Kader', href: '/kader' },
     { name: 'News', href: '/news' },
     { name: 'Auswärts', href: '/auswaerts' },
-    { name: 'Auswärts-Checkliste', href: '/auswaerts/checkliste' },
+    { name: 'Matchday-Checkliste', href: '/auswaerts/checkliste' },
     { name: 'Verein', href: '/verein' },
     { name: 'Tradition', href: '/tradition' },
     { name: 'Fans', href: '/fans' },
