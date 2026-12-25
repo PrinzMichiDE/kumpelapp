@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { Calendar, Home, MapPin, Radio, Trophy, WifiOff } from 'lucide-react'
+import { Calendar, Home, ListChecks, MapPin, Radio, Trophy, WifiOff } from 'lucide-react'
 import { Card, CardContent } from '@kumpelapp/ui'
 import { Footer } from '@/components/footer'
 import { Header } from '@/components/header'
@@ -19,6 +19,12 @@ const cachedAreas = [
     title: 'Stadionmodus',
     description: 'Nächstes Spiel, Status, Route, Ticket- und Stream-Hinweise aus dem letzten Stand.',
     icon: Radio,
+  },
+  {
+    href: '/auswaerts/checkliste',
+    title: 'Matchday-Checkliste',
+    description: 'Packliste für Heim- oder Auswärtsspiel – lokal gespeichert, auch ohne Netz nutzbar.',
+    icon: ListChecks,
   },
   {
     href: '/spielplan',
