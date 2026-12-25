@@ -137,13 +137,23 @@ export default async function AuswaertsChecklistePage() {
                   </span>
                 </div>
               </div>
-              <Link
-                href={`/spiel/${nextMatch.id}`}
-                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-fc-violet/30 bg-fc-violet/10 px-4 py-2 text-sm font-semibold text-fc-fg transition-colors hover:bg-fc-violet/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
-              >
-                Zum Spiel
-                <ExternalLink className="h-4 w-4" aria-hidden="true" />
-              </Link>
+              <div className="flex flex-wrap gap-2 sm:shrink-0">
+                <a
+                  href={`/api/v1/calendar/match/${nextMatch.id}`}
+                  download
+                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-fc-border bg-fc-bg/40 px-4 py-2 text-sm font-medium text-fc-fg transition-colors hover:border-fc-violet/35 hover:bg-fc-violet/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
+                >
+                  <CalendarClock className="h-4 w-4" aria-hidden="true" />
+                  .ics
+                </a>
+                <Link
+                  href={`/spiel/${nextMatch.id}`}
+                  className="inline-flex min-h-10 items-center justify-center gap-1.5 rounded-lg border border-fc-violet/30 bg-fc-violet/10 px-4 py-2 text-sm font-semibold text-fc-fg transition-colors hover:bg-fc-violet/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
+                >
+                  Zum Spiel
+                  <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                </Link>
+              </div>
             </CardContent>
           </Card>
         ) : null}
