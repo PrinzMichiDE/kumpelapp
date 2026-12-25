@@ -73,24 +73,17 @@ wismut/
 └── package.json
 ```
 
-## Phasen
+## Kleiner Plan (Stand: Dezember 2026)
 
-1. **Fundament** (✓): Monorepo, Theme, Auth, Contracts, CI
-2. **Verein & Teams**: Teams, Abteilungen, Fanclubs, Kontakte
-3. **Liga `rlno`**: OpenLigaDB Sync, Tabelle, Spielplan
-4. **Inhalte**: Kader, News, Streams, Vorverkauf
-5. **Auswärts-Guide UI**: Stadionseiten, Karte, Route
-6. **Redaktions-Pipeline**: Automatischer Import (Venues, Away-Info, Tradition, Quiz)
-7. **Offline & Performance**: Sync-Bundle, IndexedDB, Service Worker
-8. **Liveticker**: Polling 20s, Matchday-Modus
-9. **Konto**: Profil, Favoriten, Push-Prefs, DSGVO
-10. **Push**: Firebase, Trigger, Ruhezeiten
-11. **Ticket-Gate & Parser**: PDF-Analyse, Patterns, Golden-Files
-12. **Ticket-UI & Wallet**: Upload, Wallet, Korrektur, QR
-13. **Kumpels**: Gruppen, Tippspiel, Check-in, Mitfahrten, Voting
-14. **Sampler & Statistik**: Stadion-Sammler, Saisonstatistik, H2H
-15. **Flutter**: P0-Parität, Offline, Push, Wallet
-16. **Härtung & Launch**: Security, Analytics, Monitoring, Stores
+Der vollständige Plan mit nur offenen Arbeiten steht in [`plan.md`](plan.md). Die nächsten Schritte in Kurzform:
+
+1. **Datenwahrheit & Betrieb (P0):** RLNO-Quellen 2026/27 real auditieren, Quelle/Stand/Prüfstatus auf allen Kernflächen, Sync-Observability, Admin-Overrides und Saison-Rollover.
+2. **Matchday & Offline (P0/P1):** Stadionmodus 2.0 härten, ehrliche Live-Capability-UX, Offline-Kernflows verifizieren, Kalender (ICS) und Teilen verbessern.
+3. **Auswärts, Tradition & Inhalte (P1):** Auswärts-Venues mit Prüfstatus verifizieren, Auswärtsfahrer-Tools, Wismut-/Veilchen-Timeline, Quiz-Faktencheck und News-Kuration.
+4. **Community & Personalisierung (P1/P2):** Push-Präferenzen und Ruhezeiten, optionales Fan-Typ-Onboarding, Tippspiel-Autoauswertung, Moderation für Gruppen und Mitfahrten.
+5. **Tickets, Sicherheit & Launch (P1/P2):** Ticket-Parser mit Golden-Files, realistischer Wallet-Scope, AuthZ/Rate-Limits/Datenminimierung, A11y/QA und Marken-/Lizenzfreigabe vor dem Launch.
+
+**P0-Definition of Done vor breitem Launch:** A1–A4, B1–B3 und die Grundklärung zu E5 sind abgeschlossen; Kernseiten zeigen verlässliche Datenzustände inklusive Fallback.
 
 ## Commands
 
@@ -151,4 +144,4 @@ Siehe `/quellen` in der App für vollständige Liste.
 
 ## Roadmap
 
-Siehe `docs/ROADMAP.md` für detaillierte Meilensteine.
+Siehe [`plan.md`](plan.md) für den detaillierten offenen Umsetzungsplan und die priorisierte Reihenfolge.
