@@ -1,8 +1,12 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import { ArrowLeft, Bus, Car, CloudSun, ExternalLink, MapPin, ShieldCheck } from 'lucide-react'
+import { ArrowLeft, Bus, CalendarClock, Car, CloudSun, ExternalLink, MapPin, ShieldCheck, Ticket } from 'lucide-react'
+import { prisma } from '@kumpelapp/db'
+import { formatDate, formatKickoff } from '@kumpelapp/utils'
 import { Card, CardContent, CardHeader, CardTitle } from '@kumpelapp/ui'
 import { AwayChecklist } from '@/components/away-checklist'
+
+export const dynamic = 'force-dynamic'
 
 export const metadata: Metadata = {
   title: 'Matchday-Checkliste',
@@ -44,7 +48,50 @@ function TicketIcon(props: React.SVGProps<SVGSVGElement>) {
   )
 }
 
-export default function AuswaertsChecklistePage() {
+type NextMatch = {
+  id: string
+  kickoff: Date
+  homeTeam: string
+  awayTeam: string
+  isHome: boolean
+  venue: string | null
+  city: string | null
+}
+
+export default async function AuswaertsChecklistePage() {
+  let nextMatch: NextMatch | null = null
+
+  try {
+    const now = new Date()
+    const row = await prisma.match.findFirst({
+      where: {
+        kickoff: { gte: new Date(now.getTime() - 2 * 60 * 60 * 1000) },
+        status: { in: ['SCHEDULED', 'LIVE', 'POSTPONED'] },
+        OR: [{ homeTeam: { isOwn: true } }, { awayTeam: { isOwn: true } }],
+      },
+      include: {
+        homeTeam: { select: { name: true, shortName: true, isOwn: true } },
+        awayTeam: { select: { name: true, shortName: true, isOwn: true } },
+        venue: { select: { name: true, city: true } },
+      },
+      orderBy: { kickoff: 'asc' },
+    })
+
+    if (row) {
+      nextMatch = {
+        id: row.id,
+        kickoff: row.kickoff,
+        homeTeam: row.homeTeam.shortName || row.homeTeam.name,
+        awayTeam: row.awayTeam.shortName || row.awayTeam.name,
+        isHome: row.homeTeam.isOwn,
+        venue: row.venue?.name ?? null,
+        city: row.venue?.city ?? null,
+      }
+    }
+  } catch (error) {
+    console.error('Checklist next match load error', error)
+  }
+
   return (
     <div className="min-h-screen bg-fc-bg">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
@@ -65,6 +112,41 @@ export default function AuswaertsChecklistePage() {
             Alles Wichtige für Auswärtsfahrt oder Heimspiel – von Ticket bis Rückfahrt. Hake Punkte ab, damit am Spieltag nichts fehlt.
           </p>
         </div>
+
+        {nextMatch ? (
+          <Card className="mb-6 border-fc-violet/20 bg-fc-violet/[0.05]">
+            <CardContent className="flex flex-col gap-4 p-4 sm:flex-row sm:items-center sm:justify-between sm:p-5">
+              <div className="min-w-0">
+                <p className="text-xs font-semibold uppercase tracking-wide text-fc-violet-light/85">Nächstes Spiel</p>
+                <p className="mt-1 text-lg font-bold text-fc-fg">
+                  {nextMatch.homeTeam} <span className="text-fc-fg/45">–</span> {nextMatch.awayTeam}
+                </p>
+                <div className="mt-2 flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-fc-fg/70">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CalendarClock className="h-4 w-4 text-fc-fg/45" aria-hidden="true" />
+                    {formatDate(nextMatch.kickoff)} · {formatKickoff(nextMatch.kickoff)} Uhr
+                  </span>
+                  {nextMatch.venue ? (
+                    <span className="inline-flex items-center gap-1.5">
+                      <MapPin className="h-4 w-4 text-fc-fg/45" aria-hidden="true" />
+                      {[nextMatch.venue, nextMatch.city].filter(Boolean).join(', ')}
+                    </span>
+                  ) : null}
+                  <span className={nextMatch.isHome ? 'font-medium text-fc-win' : 'font-medium text-fc-violet-light'}>
+                    {nextMatch.isHome ? 'Heimspiel' : 'Auswärtsfahrt'}
+                  </span>
+                </div>
+              </div>
+              <Link
+                href={`/spiel/${nextMatch.id}`}
+                className="inline-flex min-h-10 shrink-0 items-center justify-center gap-1.5 rounded-lg border border-fc-violet/30 bg-fc-violet/10 px-4 py-2 text-sm font-semibold text-fc-fg transition-colors hover:bg-fc-violet/15 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
+              >
+                Zum Spiel
+                <ExternalLink className="h-4 w-4" aria-hidden="true" />
+              </Link>
+            </CardContent>
+          </Card>
+        ) : null}
 
         <div className="grid gap-6 lg:grid-cols-[minmax(0,1.2fr)_minmax(0,0.8fr)]">
           <AwayChecklist />
@@ -105,6 +187,13 @@ export default function AuswaertsChecklistePage() {
                   >
                     <Bus className="h-4 w-4" aria-hidden="true" />
                     Stadion-Guides
+                  </Link>
+                  <Link
+                    href="/stadionmodus"
+                    className="inline-flex min-h-10 items-center gap-1.5 rounded-lg border border-fc-border bg-fc-bg/40 px-3 py-2 font-medium text-fc-fg transition-colors hover:border-fc-violet/35 hover:bg-fc-violet/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg"
+                  >
+                    <Ticket className="h-4 w-4" aria-hidden="true" />
+                    Stadionmodus
                   </Link>
                   <Link
                     href="/spielplan"
