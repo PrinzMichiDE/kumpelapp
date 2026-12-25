@@ -5,6 +5,7 @@ import { prisma } from '@kumpelapp/db'
 import { formatDate, formatKickoff } from '@kumpelapp/utils'
 import { Card, CardContent, CardHeader, CardTitle } from '@kumpelapp/ui'
 import { AwayChecklist } from '@/components/away-checklist'
+import { ShareAction } from '@/components/share-action'
 
 export const dynamic = 'force-dynamic'
 
@@ -138,6 +139,14 @@ export default async function AuswaertsChecklistePage() {
                 </div>
               </div>
               <div className="flex flex-wrap gap-2 sm:shrink-0">
+                <ShareAction
+                  title={`${nextMatch.homeTeam} vs ${nextMatch.awayTeam}`}
+                  text={`${nextMatch.homeTeam} – ${nextMatch.awayTeam} · ${formatDate(nextMatch.kickoff)} ${formatKickoff(nextMatch.kickoff)} Uhr${nextMatch.venue ? ` · ${[nextMatch.venue, nextMatch.city].filter(Boolean).join(', ')}` : ''}`}
+                  url={`/spiel/${nextMatch.id}`}
+                  label="Teilen"
+                  compact
+                  className="min-h-10"
+                />
                 <a
                   href={`/api/v1/calendar/match/${nextMatch.id}`}
                   download
