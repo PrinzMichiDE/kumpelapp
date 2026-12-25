@@ -149,6 +149,7 @@ export function AwayChecklist({
   }
 
   const [copied, setCopied] = useState(false)
+  const [showOpenOnly, setShowOpenOnly] = useState(false)
 
   async function copySummary() {
     const done = items.filter((i) => checked[i.id]).map((i) => `✅ ${i.label}`)
@@ -215,7 +216,7 @@ export function AwayChecklist({
           </div>
         </div>
 
-        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Checklisten-Modus">
+        <div className="mt-4 flex flex-wrap items-center gap-2" role="group" aria-label="Checklisten-Modus">
           <button
             type="button"
             onClick={() => setMode('away')}
@@ -240,6 +241,15 @@ export function AwayChecklist({
             <Home className="h-4 w-4" aria-hidden="true" />
             Heimspiel
           </button>
+          <label className="ml-auto inline-flex min-h-10 cursor-pointer items-center gap-2 rounded-lg border border-fc-border bg-fc-bg/30 px-3 py-2 text-sm text-fc-fg/75 transition-colors hover:border-fc-violet/35 hover:bg-fc-violet/10">
+            <input
+              type="checkbox"
+              checked={showOpenOnly}
+              onChange={(e) => setShowOpenOnly(e.target.checked)}
+              className="h-4 w-4 rounded border-fc-border bg-fc-bg text-fc-violet focus:ring-fc-violet"
+            />
+            Nur offene
+          </label>
         </div>
 
         <div className="mt-4 space-y-2">
@@ -266,7 +276,7 @@ export function AwayChecklist({
 
       <CardContent className={cn('pt-0', compact && 'p-4 pt-0')}>
         <ul className="space-y-2">
-          {items.map((item) => {
+          {items.filter((item) => !showOpenOnly || !checked[item.id]).map((item) => {
             const isDone = Boolean(checked[item.id])
             return (
               <li key={item.id}>
@@ -304,6 +314,11 @@ export function AwayChecklist({
             )
           })}
         </ul>
+        {showOpenOnly && doneCount === items.length ? (
+          <p className="mt-3 rounded-lg border border-fc-win/20 bg-fc-win/[0.05] px-3 py-2 text-sm text-fc-win">
+            Alle Punkte erledigt. Du kannst den Filter ausschalten, um die Liste komplett zu sehen.
+          </p>
+        ) : null}
         <p className="mt-4 text-xs leading-relaxed text-fc-fg/45">
           Lokal gespeichert (nur auf diesem Gerät). Kein Konto, kein Tracking.
         </p>
