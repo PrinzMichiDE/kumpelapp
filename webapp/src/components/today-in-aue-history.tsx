@@ -1,6 +1,7 @@
 import Link from 'next/link'
 import { ArrowRight, CalendarDays, History, Sparkles } from 'lucide-react'
 import { Card, CardContent, CardHeader, CardTitle } from '@kumpelapp/ui'
+import { CopyButton } from '@/components/copy-button'
 import { getDailyHighlight, getUpcomingDatedEvents } from '@/lib/aue-history'
 
 function categoryLabel(cat?: string) {
@@ -80,13 +81,23 @@ export function TodayInAueHistoryCard({ compact = false }: { compact?: boolean }
           </div>
         ) : null}
 
-        <Link
-          href="/tradition"
-          className="group/link inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 text-sm font-medium text-fc-violet transition-[color,background-color,transform] duration-200 hover:bg-fc-violet/10 hover:text-fc-violet-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg active:translate-y-px"
-        >
-          <span>Zur Tradition &amp; Chronik</span>
-          <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-focus-visible/link:translate-x-0.5" aria-hidden="true" />
-        </Link>
+        <div className="flex flex-wrap items-center gap-2 pt-1">
+          <Link
+            href="/tradition"
+            className="group/link inline-flex min-h-11 items-center gap-1.5 rounded-md px-1 text-sm font-medium text-fc-violet transition-[color,background-color,transform] duration-200 hover:bg-fc-violet/10 hover:text-fc-violet-light focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-fc-violet focus-visible:ring-offset-2 focus-visible:ring-offset-fc-bg active:translate-y-px"
+          >
+            <span>Zur Tradition &amp; Chronik</span>
+            <ArrowRight className="h-4 w-4 transition-transform duration-200 group-hover/link:translate-x-0.5 group-focus-visible/link:translate-x-0.5" aria-hidden="true" />
+          </Link>
+          {main ? (
+            <CopyButton
+              value={`${highlight.dateLabel} ${main.year}: ${main.title} – ${main.description}`}
+              label="Fakt kopieren"
+              copiedLabel="Kopiert"
+              className="ml-auto"
+            />
+          ) : null}
+        </div>
       </CardContent>
     </Card>
   )

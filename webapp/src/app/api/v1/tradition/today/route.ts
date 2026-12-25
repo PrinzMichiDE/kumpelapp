@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { getDailyHighlight, getUpcomingDatedEvents, aueHistoryEvents } from '@/lib/aue-history'
+import { getDailyHighlight, getUpcomingDatedEvents } from '@/lib/aue-history'
 
 export const dynamic = 'force-dynamic'
 
@@ -7,47 +7,37 @@ export async function GET() {
   try {
     const now = new Date()
     const highlight = getDailyHighlight(now)
-    const upcoming = getUpcomingDatedEvents(now, 6).map(({ event, next }) => ({
-      date: next.toISOString().slice(0, 10),
-      label: `${String(next.getDate()).padStart(2, '0')}.${String(next.getMonth() + 1).padStart(2, '0')}.`,
+    const upcoming = getUpcomingDatedEvents(now, 5).map(({ event, next }) => ({
       year: event.year,
+      month: event.month,
+      day: event.day,
       title: event.title,
       description: event.description,
       category: event.category ?? 'sonstiges',
+      nextDate: next.toISOString().slice(0, 10),
     }))
 
-    return NextResponse.json(
-      {
-        data: {
-          date: now.toISOString().slice(0, 10),
-          dateLabel: highlight.dateLabel,
-          kind: highlight.kind,
-          highlight: highlight.events[0]
-            ? {
-                year: highlight.events[0].year,
-                title: highlight.events[0].title,
-                description: highlight.events[0].description,
-                category: highlight.events[0].category ?? 'sonstiges',
-                month: highlight.events[0].month ?? null,
-                day: highlight.events[0].day ?? null,
-              }
-            : null,
-          todayEvents: highlight.kind === 'today' ? highlight.events : [],
-          upcoming,
-          totalMilestones: aueHistoryEvents.length,
-        },
+    return NextResponse.json({
+      ok: true,
+      date: now.toISOString().slice(0, 10),
+      dateLabel: highlight.dateLabel,
+      kind: highlight.kind,
+      highlight: highlight.events.map((event) => ({
+        year: event.year,
+        month: event.month ?? null,
+        day: event.day ?? null,
+        title: event.title,
+        description: event.description,
+        category: event.category ?? 'sonstiges',
+      })),
+      upcoming,
+      meta: {
+        source: 'Kuratiertes Aue-Geschichtsarchiv (KumpelApp)',
+        note: 'Tagesbezug basiert auf Europe/Berlin-nahem Kalendertag des Servers; Inhalte redaktionell gepflegt.',
       },
-      {
-        headers: {
-          'Cache-Control': 'public, s-maxage=300, stale-while-revalidate=1800',
-        },
-      },
-    )
-  } catch (e) {
-    console.error('tradition/today error', e)
-    return NextResponse.json(
-      { error: { code: 'INTERNAL_ERROR', message: 'Heutige Traditionsdaten nicht verfügbar' } },
-      { status: 500 },
-    )
+    })
+  } catch (error) {
+    console.error('Tradition today API error', error)
+    return NextResponse.json({ ok: false, error: 'Traditionsdaten konnten nicht geladen werden.' }, { status: 503 })
   }
 }
