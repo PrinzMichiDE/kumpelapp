@@ -10,6 +10,7 @@ import { NewsCard, type NewsItem } from '@/components/news-card'
 import { TodayInAueHistoryCard } from '@/components/today-in-aue-history'
 import { getServerSession } from '@/lib/auth-server'
 import { withOptionalSession } from '@/lib/optional-session'
+import { capabilityTone, matchDataCapability, staleLabel } from '@/lib/data-freshness'
 
 export const dynamic = 'force-dynamic'
 
@@ -39,25 +40,40 @@ export default async function HomePage() {
   let standing: { position: number; points: number; played: number } | null = null
   let source: string | null = null
   let updatedAt: Date | null = null
+  let heroStale = false
+  let heroStaleLabel: string | undefined
+  let heroManualLabel: string | null = null
+  let heroCapabilityLabel: string | null = null
+  let heroCapabilityTone: 'neutral' | 'good' | 'warn' | 'info' = 'neutral'
+  let heroNote: string | null = null
   let isLoggedIn = false
 
   try {
     const session = await withOptionalSession(() => getServerSession())
     isLoggedIn = Boolean(session?.user?.id)
 
-    const [next, newsRows, fixtures, aueRow] = await Promise.all([
+    const [next, newsRows, fixtures, aueRow, syncLog] = await Promise.all([
       prisma.match.findFirst({
         where: {
           kickoff: { gte: new Date(now.getTime() - 3 * 60 * 60 * 1000) },
           status: { in: ['SCHEDULED', 'LIVE', 'POSTPONED'] },
           OR: [{ homeTeam: { isOwn: true } }, { awayTeam: { isOwn: true } }],
         },
-        include: {
+        select: {
+          id: true,
+          kickoff: true,
+          status: true,
+          matchday: true,
+          source: true,
+          editorNote: true,
+          homeGoals: true,
+          awayGoals: true,
           homeTeam: { select: { name: true, shortName: true, isOwn: true } },
           awayTeam: { select: { name: true, shortName: true, isOwn: true } },
           venue: { select: { name: true } },
           sales: { take: 1, orderBy: { saleStart: 'asc' }, select: { shopUrl: true } },
           streams: { take: 1, select: { url: true } },
+          events: { select: { id: true }, take: 1 },
         },
         orderBy: { kickoff: 'asc' },
       }),
@@ -84,6 +100,11 @@ export default async function HomePage() {
         orderBy: [{ league: { season: { startYear: 'desc' } } }, { position: 'asc' }],
         select: { position: true, points: true, played: true },
       }),
+      prisma.sourceSyncLog.findFirst({
+        where: { source: 'openligadb' },
+        orderBy: { createdAt: 'desc' },
+        select: { createdAt: true, ok: true },
+      }),
     ])
 
     if (next) {
@@ -95,14 +116,31 @@ export default async function HomePage() {
         awayTeam: short(next.awayTeam),
         homeShort: next.homeTeam.shortName,
         awayShort: next.awayTeam.shortName,
+        homeGoals: next.homeGoals,
+        awayGoals: next.awayGoals,
         homeIsOwn: next.homeTeam.isOwn,
         venue: next.venue?.name ?? null,
         matchday: next.matchday,
         ticketShopUrl: next.sales[0]?.shopUrl ?? null,
         streamUrl: next.streams[0]?.url ?? null,
+        editorNote: next.editorNote,
       }
       source = next.source || 'OpenLigaDB'
-      updatedAt = null
+      updatedAt = syncLog?.createdAt ?? null
+      const capability = matchDataCapability({
+        status: next.status,
+        hasEvents: (next.events?.length ?? 0) > 0,
+        hasScore: next.homeGoals !== null && next.awayGoals !== null,
+        source: next.source,
+        updatedAt,
+        editorNote: next.editorNote,
+      })
+      heroStale = capability.stale
+      heroStaleLabel = staleLabel(updatedAt, 'openligadb') ?? undefined
+      heroManualLabel = next.editorNote ? 'Redaktioneller Hinweis/Korrektur aktiv' : (!syncLog?.ok ? 'Letzter Sync mit Fehler' : null)
+      heroCapabilityLabel = capability.label
+      heroCapabilityTone = capabilityTone(capability.key)
+      heroNote = `${capability.detail} Bei kurzfristigen Änderungen offizielle Meldungen prüfen.`
     }
 
     news = newsRows.map((row) => ({
@@ -135,7 +173,18 @@ export default async function HomePage() {
       <OfflineBanner />
       <Header />
       <main id="main-content" className="flex-1">
-        <ScoreHero match={heroMatch} now={now} source={source} updatedAt={updatedAt} />
+        <ScoreHero
+          match={heroMatch}
+          now={now}
+          source={source}
+          updatedAt={updatedAt}
+          stale={heroStale}
+          staleLabel={heroStaleLabel}
+          manualLabel={heroManualLabel}
+          capabilityLabel={heroCapabilityLabel}
+          capabilityTone={heroCapabilityTone}
+          note={heroNote}
+        />
 
         <section aria-labelledby="schacht-heading" className="border-b border-fc-erz/70 bg-fc-bg py-12 sm:py-16">
           <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -236,6 +285,12 @@ export default async function HomePage() {
                 className="inline-flex min-h-12 items-center border border-fc-licht/50 px-6 text-sm font-bold text-fc-licht transition-colors hover:bg-fc-licht/10"
               >
                 {isLoggedIn ? 'Zu den Kumpels' : 'Kostenlos registrieren'}
+              </Link>
+              <Link
+                href="/auswaerts/checkliste"
+                className="inline-flex min-h-12 items-center border border-fc-erz px-6 text-sm font-bold text-fc-fg transition-colors hover:border-fc-licht/50 hover:text-fc-licht"
+              >
+                Matchday-Checkliste
               </Link>
             </div>
           </div>
